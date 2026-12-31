@@ -38,3 +38,5 @@ UKADOC project
 
 文Wiki "文屋"
 	http://emily.shillest.net/ayaya/
+
+※シェルは第三者（吉野桜様「輪廻の砂時計」改変）の素材です。再配布はできません。
