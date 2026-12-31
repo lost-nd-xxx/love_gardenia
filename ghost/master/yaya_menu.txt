@@ -1,0 +1,492 @@
+//******************************************************************************
+// あやりりすEX　ゴーストテンプレート
+// メニュー処理辞書
+//******************************************************************************
+
+//REV.20121018-1：＠メニュー追加、＠設定に仕様変更
+
+//------------------------------------------------------------------------------
+//メインメニュー展開
+//------------------------------------------------------------------------------
+
+OnBalloonInfoRequest
+{
+	"\C\![get,property,OnBalloonInfoGet,currentghost.balloon.scope(1).validwidth]"
+}
+
+OnBalloonInfoGet
+{
+	balloonwidth = reference[0]
+	//本当は横方向の文字数を取得したかった
+	//等幅フォント以外も使える現状では無理か？
+}
+
+OnGhostMenu
+{
+
+	if ( balloonwidth > 270 )
+	{
+		'\1\s[11]\b[2]\_q\n―――――――――――――――――――――――\n'
+		--
+		MenuItemHalf( 'ランダムトーク' , 'Menu_AITALK' )
+		--
+		if ( STRLEN(SHIORI3FW.LastAITalk) > 0 ) {
+			MenuItemHalf('リプレイ','Menu_LASTTALK') + '\n\n[half]'
+		}
+		else {
+			'\f[color,128,128,128]×リプレイ\f[color,default]' + '\n\n[half]'
+		}
+		--
+		MenuItemHalf( '喋り頻度' , 'Menu_TALKINTERVAL' )
+		--
+		MenuItemHalf( '言葉を投げる' , 'Menu_USERCOMSTART' ) + '\n\n[half]'
+		--
+		MenuItemHalf( "「%(username)」" , 'Menu_YourName' )
+		--
+		MenuItemHalf( "「%(一人称)」" , 'Menu_Myself' ) + '\n\n'
+		--
+		MenuItemFull( 'Close' , 'Menu_CANCEL' )
+		--
+		"\_l[0,0]\_q%(めぬーひとことにっき)"
+	}
+	
+	else {
+		"\1\s[11]\b[2]\_q"
+		--
+		"%(★)\q[ランダムトーク,Menu_AITALK]\n"
+		--
+		if ( STRLEN(SHIORI3FW.LastAITalk) > 0 ) {
+			"%(★)\q[リプレイ,Menu_LASTTALK]\n"
+		}
+		else {
+			"\f[color,128,128,128]×リプレイ\f[color,default]\n"
+		}
+		--
+		"%(★)\q[喋り頻度,Menu_TALKINTERVAL]\n"
+		--
+		"%(★)\q[言葉を投げる,Menu_USERCOMSTART]\n"
+		--
+		"%(★)\q[「%(username)」,Menu_YourName]\n"
+		--
+		"%(★)\q[「%(一人称)」,Menu_Myself]\n"
+		--
+		"――――――――――\n"
+		--
+		"%(★)\q[×,Menu_CANCEL]　\_q%(めぬーひとことにっき)"
+	}
+}
+
+//------------------------------------------------------------------------------
+//メニュー選択タイムアウト
+//------------------------------------------------------------------------------
+OnChoiceTimeout
+{
+	<<"
+	い１０：「いくらでも時間がある。
+	い：　生きている限り」
+	">>
+}
+
+//------------------------------------------------------------------------------
+//メニュー選択時コメント
+//------------------------------------------------------------------------------
+
+めぬーひとことにっき
+{
+	
+	if ( ISVAR('ConfigComment') )
+	{
+		ConfigComment
+		ERASEVAR('ConfigComment')
+	}
+	
+	else
+	{
+		_m = RAND( 12 ) + 1
+		_d = RAND( 27 ) + 1
+		//月ごとの日付の計算をまるっとスープレックス
+		//そのせいで29-31日が出現しない
+		
+		if ( balloonwidth > 270 ) {
+			"XXXX/%(_m)/%(_d) 「%(めぬーひとこと)」"
+		}
+		else {
+			"「%(めぬーひとこと)」"
+		}
+	}
+}
+
+めぬーひとこと
+{
+	'×のう。何度目だ？'
+	'何度目だ？'
+	'ワタシは人間だ'
+	'ワタシは生き物だ'
+	'ワタシは生きている'
+	'ああああああ'
+	'ワタシは×んでしまえよ'
+	'答えは×年ぐらい前にもう出ている'
+	'理性にはもう頼れない'
+	'直感はこの前滅亡した'
+	'ワタシの眼を壊して'
+	'見たい夢を見ても'
+	'それが何になる？'
+	'今日も墓暴き'
+	'コミュニケーションしたいだけ'
+	'答えは知ってる。ワタシには必要ない'
+	'正論はワタシを救わない'
+	'ぜんぶワタシの妄想です'
+	'眠れない'
+	'夢の中でさえワタシは'
+	'死者と関わりたいのだ'
+	'行き止まり'
+	'幸せに条件つけるからバカなんだ'
+	'理屈なんてロクなものじゃなかった'
+	'言葉が無ければ愛せないだなんて'
+	'夢の中だけが鮮やかで'
+	'やばい'
+	'つらい'
+	"%(username)"
+	'疲れた'
+	'叫びたい'
+	'頭が痛い'
+	'こんなものが絶望であってたまるか'
+	'うそつき'
+	'約束したのに'
+	'憎い'
+	'でたらめ言う全員を×したい。ワタシ含め'
+	'生まれてこなければよかったのに'
+	'妄想'
+	'証拠'
+	'秘密'
+	'でたらめ'
+	'何度でも'
+	'※ただし生者に限る'
+	'結局'
+	'理性も感情も、もう駄目だ'
+	'幸せは幸せだから幸せなんだ'
+}
+
+//******************************************************************************
+//各項目の処理内容
+//******************************************************************************
+
+//---- 何か話して
+Menu_AITALK
+{
+	//---- 明示的にAIトーク開始を指示
+	"\![raise,OnAITalk]"
+}
+
+//---- さっきの話は
+Menu_LASTTALK
+{
+	//前のトークになにかある(＝文字列の長さが0ではない）時はそれを喋る
+	if ( STRLEN(SHIORI3FW.LastAITalk) > 0 ) {
+		SHIORI3FW.LastAITalk
+	}
+	else {
+		<<"
+		い１０：…………。
+		">>
+	}
+}
+
+Menu_YourName
+{
+	"\1\s[11]「%(username)」\_q\n\n[half]/
+	%(★)\q[名前を変える,Menu_TELLNAME]　　%(★)\q[敬称を変える,Menu_keishou]\n\n[half]/
+	%(★)\q[もどる,OnGhostMenu]\_q"
+}
+
+//---- 名前覚えて
+Menu_TELLNAME
+{
+	_name_old = ユーザ名
+
+	//普通に表示
+	"\![open,inputbox,OnMenuNameSet,-1,%(_name_old)]\1\s[11]\_q名前は。\_q"
+	--
+	//バルーンが閉じられたらコメントを変数にぶちこみつつコンフィグメニューに戻る
+	'\x\![raise,OnMenuNameCancel]'
+}
+
+OnMenuNameCancel
+{
+	ConfigComment = '名前の調整をキャンセル'
+	
+	//インプットボックスも閉じる
+	'\![close,inputbox,OnMenuNameSet]\![raise,OnGhostMenu]'
+}
+
+OnMenuNameSet
+{
+	_r0 = reference[0]
+	if ( STRLEN(_r0) > 0 ) {
+		ユーザ名 = SHIORI3FW.EscapeAllTags(_r0)
+		username = ユーザ名 + ユーザ敬称
+		
+		<<"
+		く０：……（ユーザー）。\x\![raise,OnGhostMenu]
+		">>
+
+	}
+	else
+	{
+		Menu_TELLNAME
+	}
+}
+
+//---- 敬称変更
+Menu_keishou
+{
+	_k_old = ユーザ敬称
+
+	//普通に表示
+	"\![open,inputbox,OnMenuKeishouSet,-1,%(_k_old)]\1\s[11]\_q敬称は。\_q"
+	--
+	//バルーンが閉じられたらコメントを変数にぶちこみつつコンフィグメニューに戻る
+	'\x\![raise,OnMenuKeishouCancel]'
+}
+
+OnMenuKeishouCancel
+{
+	ConfigComment = '敬称の調整をキャンセル'
+	
+	//インプットボックスも閉じる
+	'\![close,inputbox,OnMenuKeishouSet]\![raise,OnGhostMenu]'
+}
+
+OnMenuKeishouSet
+{
+	_r0 = reference[0]
+	ユーザ敬称 = SHIORI3FW.EscapeAllTags(_r0)
+	username = ユーザ名 + ユーザ敬称
+
+	<<"
+	く０：……（ユーザー）。\x\![raise,OnGhostMenu]
+	">>
+}
+
+//---- ゆーざこみゅすたーと
+Menu_USERCOMSTART
+{
+	<<"
+	い１１：言葉を。\![open,communicatebox]
+	">>
+}
+
+//---- キャンセルされた
+Menu_CANCEL
+{
+	<<"
+	い１０：ぱたり。
+	">>
+}
+
+//---- トーク頻度の調整
+Menu_TALKINTERVAL
+{
+	_ti_old = aitalkinterval / 60
+
+	//普通に表示
+	"\![open,sliderinput,OnMenuTalkIntervalSet,-1,%(_ti_old),0,10]\1\s[11]\_q　ランダムトークの間隔を設定してください。\n　数字の単位は分です。\n　ゼロで自動発話しません。\_q"
+	--
+	//バルーンが閉じられたらコメントを変数にぶちこみつつコンフィグメニューに戻る
+	"\x\![raise,OnMenuTalkIntervalCancel]"
+}
+
+OnMenuTalkIntervalCancel
+{
+	ConfigComment = '発話頻度の調整をキャンセルしました'
+	
+	//インプットボックスも閉じる
+	"\![close,inputbox,OnMenuTalkIntervalSet]\![raise,OnGhostMenu]"
+}
+
+OnMenuTalkIntervalSet
+{
+	ConfigComment = TalkIntervalSetComment
+	
+	"\![raise,OnGhostMenu]"
+}
+
+TalkIntervalSetComment
+{
+	_ti = aitalkinterval / 60
+	if aitalkinterval == 0
+	{
+	'自発的にトークしません'
+	}
+	else
+	{
+	"%(_ti)分ごとにランダムトーク"
+	}
+}
+
+//---- 一人称
+Menu_Myself
+{
+	_self_old = "%(一人称)"
+
+	//普通に表示
+	"\![open,inputbox,OnMenuMyselfSet,-1,%(_self_old)]\1\s[11]\_q「ワタシは自分のことをどう呼んでいたっけか」\_q"
+	--
+	//バルーンが閉じられたらコメントを変数にぶちこみつつコンフィグメニューに戻る
+	'\x\![raise,OnMenuMyselfCancel]'
+}
+
+OnMenuMyselfCancel
+{
+	ConfigComment = '一人称の調整をキャンセル'
+	
+	//インプットボックスも閉じる
+	'\![close,inputbox,OnMenuMyselfSet]\![raise,OnGhostMenu]'
+}
+
+OnMenuMyselfSet
+{
+	_r0 = reference[0]
+	if ( STRLEN(_r0) > 0 ) {
+		一人称 = SHIORI3FW.EscapeAllTags(_r0)
+		<<"
+		く０：ああそうだ、ワタシはワタシだ。\x\![raise,OnGhostMenu]
+		">>
+	}
+	else
+	{
+		Menu_Myself
+	}
+}
+
+//---- ヘッドライン
+Menu_HEADLINECANCEL
+{
+	//---- キャンセルされた
+	<<"
+	い１０：ヘッドライン、キャンセルしました。
+	">>
+}
+
+//---- 整形まわり
+//SSTPマーカーの横幅取得とかめどい
+
+//あやりりすの＠メニュー　的な
+MenuItemFull
+{
+	_menutitle = _argv[0]
+	_menujump = _argv[1]
+	_menutitle = SHIORI3FW.MakeJustText( "%(_menutitle)" , 46 )
+	"%(★)\q[%(_menutitle),%(_menujump)]"
+}
+//＠メニュー右寄せ
+MenuItemFullR
+{
+	_menulabel = _argv[0]
+	_menujump = _argv[1]
+	if ( ISVAR('_argv[2]') == 0 )
+		{
+		_menumarker = '  '
+		}
+	else
+		{
+		_menumarker = "%(★)"
+		}
+	_menutitle = ARRANGETEXT_R( "%(_menulabel)" , 44 )
+	_menuspace = REPLACE( "%(_menutitle)" , "%(_menulabel)" , '' )
+	"\__q[%(_menujump)]%(_menuspace)%(_menumarker)%(_menulabel)\__q"
+}
+
+//あやりりすの＠半分メニュー　的な
+MenuItemHalf
+{
+	_menutitle = _argv[0]
+	_menujump = _argv[1]
+	_menutitle = SHIORI3FW.MakeJustText( "%(_menutitle)" , 21 )
+	"%(★)\q[%(_menutitle),%(_menujump)]"
+}
+
+//＠半分メニュー右寄せ
+MenuItemHalfR
+{
+	_menulabel = _argv[0]
+	_menujump = _argv[1]
+	
+	if ( ISVAR('_argv[2]') == 0 )
+		{
+		_menumarker = '  '
+		}
+	else
+		{
+		_menumarker = "%(★)"
+		}
+	
+	_menutitle = ARRANGETEXT_R( "%(_menulabel)" , 21 )
+	_menuspace = REPLACE( "%(_menutitle)" , "%(_menulabel)" , '' )
+
+	"\__q[%(_menujump)]%(_menuspace)%(_menumarker)%(_menulabel)\__q"
+}
+
+//マーカーをベースウェアによって判定
+★
+{
+	case basewarenameex {
+		when "SSP" {
+			"\![*]"
+			}
+		when "embryo" {
+			"\![*]"
+			}
+		others {
+			"・"
+			}
+		}
+}
+
+// 「BalloonTooltip_[選択肢ID]」にツールチップで表示させるテキストを記述
+On_balloon_tooltip {
+	if ISFUNC("BalloonTooltip_%(reference[1])") {
+	EVAL("BalloonTooltip_%(reference[1])")
+	}
+}
+
+//ayawikiより
+ARRANGETEXT_R
+{
+ _sb=TOINT(_argv[1])
+ _bytes=(GETSTRBYTES(_argv[0],0))
+    if _bytes < _sb {
+    // 半角空白で埋める
+    _space=(_sb-_bytes)
+    _val=_argv[0]
+    _lp=1
+        while _lp <= _space {
+        _val=' '+_val
+        _lp++
+        }
+    _val
+    }
+    elseif _bytes > _sb {
+    // 越えていれば削る
+    _leng=_sb
+    _loop=0
+    _text=_argv[0]
+    _byte=0
+    _c=''
+        while _byte<_leng {
+            _sub=(SUBSTR((_text),(_loop),1))
+            _c=_c+_sub
+            _byte=(GETSTRBYTES(_c,0))
+            _loop++
+                if _loop>200 {break}
+        }
+    _re=RE_GREP(_c,'.$')
+    _re=RE_GETSTR
+            if (GETSTRBYTES((_c),0))>_leng {
+                _c=' '+(RE_REPLACE(_c,'.$',''))
+                _c
+            }
+            else {_c}
+    }
+    else {_argv[0]}
+}

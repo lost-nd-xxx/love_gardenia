@@ -1,0 +1,4 @@
+charset, Shift_JIS
+type,ghost
+name,クチナシに愛を
+directory,love_gardenia

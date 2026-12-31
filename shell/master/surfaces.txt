@@ -1,0 +1,17 @@
+charset,Shift_JIS
+
+descript
+{
+	version,1
+}
+
+surface0
+{
+}
+surface10
+{
+}
+surface11
+{
+}
+//‚±‚Ì‘‚«•û‚æ‚­‚È‚¢‚ñ‚Å‚µ‚½‚Á‚¯
