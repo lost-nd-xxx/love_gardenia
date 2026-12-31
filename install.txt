@@ -1,4 +1,4 @@
-charset, Shift_JIS
+charset, UTF-8
 type,ghost
-name,クチナシに愛を
+name,繧ｯ繝√リ繧ｷ縺ｫ諢帙ｒ
 directory,love_gardenia

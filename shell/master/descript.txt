@@ -1,11 +1,12 @@
-charset,Shift_JIS
+charset,UTF-8
+readme.charset,UTF-8
 
 name,master
 
 type,shell
 
 craftman,sakura
-craftmanw,‹g–ì÷
+craftmanw,å‰é‡æ¡œ
 craftmanurl,http://www24.big.or.jp/~tir/
 
 seriko.alignmenttodesktop,free

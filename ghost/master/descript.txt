@@ -1,10 +1,11 @@
-charset,Shift_JIS
+charset,UTF-8
+readme.charset,UTF-8
 
 type,ghost
-name,ƒNƒ`ƒiƒV‚Éˆ¤‚ğ
+name,ã‚¯ãƒãƒŠã‚·ã«æ„›ã‚’
 
-sakura.name,ƒNƒ`ƒiƒV‚Ì’ë”Ô
-kero.name,ƒNƒ`ƒiƒV‚Ì’ë”Ô‚Ì“ú‹L
+sakura.name,ã‚¯ãƒãƒŠã‚·ã®åº­ç•ª
+kero.name,ã‚¯ãƒãƒŠã‚·ã®åº­ç•ªã®æ—¥è¨˜
 
 craftman,lost_nd_xxx
 craftmanurl,https://lnx.flop.jp/
