@@ -1,0 +1,12 @@
+//meta info
+type,ghost
+name,クチナシに愛を
+uuid,VOgOn+Hez+vsKZeY0mRC/A==
+sakura.name,クチナシの庭番
+kero.name,クチナシの庭番の日記
+has_terms,0
+craftman,ろすえん
+craftmanurl,https://lnx.flop.jp/
+homeurl,https://raw.githubusercontent.com/lost-nd-xxx/love_gardenia/main/
+languages,Japanese
+tags,original
